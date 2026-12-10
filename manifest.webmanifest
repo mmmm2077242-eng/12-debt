@@ -27,5 +27,12 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "./index.html",
+  "description": "دفتر ديون وفواتير العملاء: سجّل الفواتير والدفعات، واطلع كشف حساب لكل عميل، وابعته على واتساب أو كصورة وPDF.",
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
   ]
 }

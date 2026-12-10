@@ -86,6 +86,50 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 16px
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 .tabs[hidden]{display:none}
+.tier{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.4;border:0;cursor:pointer}
+.t0{background:#f3e3d3;color:#7a4a1f}.t1{background:#e3e8ee;color:#34414f}.t2{background:#fbeebd;color:#6e5100}
+.lo-top{display:flex;align-items:center;gap:12px;margin:8px 0 6px;flex-wrap:wrap}
+.lo-pts{font-size:34px;font-weight:800;line-height:1.1}
+.lo-bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.lo-bar i{display:block;height:100%;background:#d9a400}
+.lo-hist{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.lo-hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lo-hist .pos{color:var(--owed);font-weight:700}.lo-hist .neg{color:var(--owe);font-weight:700}
+.lo-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.lo-sec h3{font-size:15px;margin:0 0 8px}
+.thprev{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 4px;text-align:center;max-height:46vh;overflow:auto}
+.thprev img{width:min(100%,384px);display:block;margin:0 auto;image-rendering:auto}
+#printOnly{display:none}
+@media print{
+  body.tp .wrap,body.tp dialog,body.tp .toast,body.tp .sendbar{display:none !important}
+  body.tp #printOnly{display:block}
+  body.tp #printOnly img{width:100%;display:block}
+}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+.fld .seg{margin-bottom:0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px;margin-bottom:8px}
+.prow input{min-width:0;padding:10px 8px;font-size:15px}
+.prow button{background:var(--field);color:var(--owe);border:1px solid var(--line);padding:8px 12px;font-size:14px}
+.ehint{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 16px}
+.head h1{margin:0}
+.head .mini{display:inline-flex;align-items:center;gap:6px}
+#calcDlg{width:min(340px,94vw)}
+.calc{padding:16px}
+.cdisp{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;text-align:right;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.cexpr{font-size:16px;color:var(--muted);min-height:24px;word-break:break-all}
+.cres{font-size:32px;font-weight:800;line-height:1.2;word-break:break-all}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckeys button{padding:0;height:54px;font-size:22px;font-weight:700;background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.ckeys .fn{color:var(--muted)}
+.ckeys .op{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.ckeys .eq{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.ckeys .wide{grid-column:span 2}
+.cuse{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cuse button{flex:1 1 40%;background:var(--field);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:10px 8px}
+.cuse button:disabled{opacity:.45;cursor:default}
+.cuse .main{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .paper{background:#fff;color:#14263a;--ink:#14263a;--muted:#5b6b7e;--line:#cfd8e0;--field:#f1f4f7;--surface:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
 .paper .st-sum div,.sheet .st-sum div{color:#14263a}
 .shop{font-size:18px;font-weight:800;color:var(--muted);margin-bottom:6px}
@@ -146,7 +190,10 @@ table.st{width:100%;border-collapse:collapse;font-size:13px}
 </head>
 <body>
 <div class="wrap">
-  <h1>دفتر الديون</h1>
+  <div class="head">
+    <h1>دفتر الديون</h1>
+    <button class="mini" id="calcOpen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5.5" width="8" height="3.5" rx="1" fill="currentColor"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="15" cy="13" r="1.2" fill="currentColor"/><circle cx="9" cy="17" r="1.2" fill="currentColor"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/><circle cx="15" cy="17" r="1.2" fill="currentColor"/></svg>آلة حاسبة</button>
+  </div>
 
   <div class="summary">
     <div class="sum owed"><small>ليّ عند الناس</small><b id="sumOwed">0</b></div>
@@ -200,13 +247,45 @@ table.st{width:100%;border-collapse:collapse;font-size:13px}
 
   <div class="cur"><label for="cur">العملة</label><input type="text" id="cur" value="ج.م"><label for="cc">كود الدولة</label><input type="text" id="cc" value="20" inputmode="numeric" dir="ltr"></div>
   <div class="cur"><label for="shop">اسم المحل (يظهر في الفاتورة)</label><input type="text" id="shop" style="width:150px;text-align:right"></div>
+  <div class="cur"><button class="mini" id="loSet">إعدادات برنامج الولاء</button><button class="mini" id="bkAuto">النسخ التلقائي</button></div>
   <div class="cur">
     <button class="mini" id="bkExport">حفظ نسخة احتياطية</button>
     <button class="mini" id="bkImport">استرجاع نسخة</button>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
   </div>
+  <div class="cur" style="font-size:12px">الإصدار 11</div>
 </div>
 <dialog id="stDlg" aria-label="كشف حساب"><div class="st-in" id="stBody"></div></dialog>
+<dialog id="bkDlg" aria-label="النسخ الاحتياطي"><div class="st-in" id="bkBody"></div></dialog>
+<dialog id="loDlg" aria-label="الولاء"><div class="st-in" id="loBody"></div></dialog>
+<dialog id="lsDlg" aria-label="إعدادات الولاء"><div class="st-in" id="lsBody"></div></dialog>
+<dialog id="thDlg" aria-label="طباعة حرارية"><div class="st-in" id="thBody"></div></dialog>
+<dialog id="editDlg" aria-label="تعديل"><div class="st-in" id="editBody"></div></dialog>
+<dialog id="calcDlg" aria-label="آلة حاسبة">
+  <div class="calc">
+    <div class="cdisp" dir="ltr"><div class="cexpr" id="cExpr"></div><div class="cres" id="cRes">0</div></div>
+    <div class="ckeys" dir="ltr">
+      <button class="fn" data-k="C" aria-label="مسح الكل">C</button>
+      <button class="fn" data-k="B" aria-label="حذف آخر رقم">⌫</button>
+      <button class="fn" data-k="%">%</button>
+      <button class="op" data-k="÷" aria-label="قسمة">÷</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="op" data-k="×" aria-label="ضرب">×</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button class="op" data-k="−" aria-label="طرح">−</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button class="op" data-k="+" aria-label="جمع">+</button>
+      <button class="wide" data-k="0">0</button>
+      <button data-k=".">.</button>
+      <button class="eq" data-k="=" aria-label="يساوي">=</button>
+    </div>
+    <div class="cuse">
+      <button class="main" id="cUseAmt">حط في المبلغ</button>
+      <button id="cUsePay" hidden>حط في الدفعة</button>
+      <button id="cClose">إغلاق</button>
+    </div>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="sendbar" id="sendBar" role="status" hidden>
   <span>اتضافت الفاتورة</span>
@@ -220,6 +299,8 @@ let currency = "ج.م";
 let countryCode = "20";
 let sendMode = "ask";
 let shopName = "";
+let paperW = "58";
+let loyalty = {on:true, earnPer:10, ptValue:0.5, basis:"paid", silver:500, gold:1500, ledger:[]};
 let filter = "all";
 let openPay = null;
 let openHist = null;
@@ -235,26 +316,28 @@ const WA_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="tr
 const nextNo = () => Math.max(0, ...debts.map(d => d.no || 0)) + 1;
 function ensureNumbers(){ let n = Math.max(0, ...debts.map(d => d.no || 0)); debts.forEach(d => { if (!d.no) d.no = ++n; }); }
 const STORE_KEY = 'debts-book';
-async function storeSet(v){
-  if (window.storage){ try { await window.storage.set(STORE_KEY, v); return; } catch(e){} }
-  try { localStorage.setItem(STORE_KEY, v); } catch(e){}
+async function storeSet(v, k = STORE_KEY){
+  if (window.storage){ try { await window.storage.set(k, v); return; } catch(e){} }
+  try { localStorage.setItem(k, v); } catch(e){}
 }
-async function storeGet(){
-  if (window.storage){ try { const r = await window.storage.get(STORE_KEY); if (r && r.value) return r.value; } catch(e){} }
-  try { return localStorage.getItem(STORE_KEY); } catch(e){ return null; }
+async function storeGet(k = STORE_KEY){
+  if (window.storage){ try { const r = await window.storage.get(k); if (r && r.value) return r.value; } catch(e){} }
+  try { return localStorage.getItem(k); } catch(e){ return null; }
 }
-async function save(){ await storeSet(JSON.stringify({debts, currency, countryCode, sendMode, shopName})); }
+async function save(){ await storeSet(JSON.stringify(snapshot())); scheduleSnap(); }
 async function load(){
   try {
     const v = await storeGet();
-    if (v){ const o = JSON.parse(v); debts = o.debts || []; currency = o.currency || currency; countryCode = o.countryCode || countryCode; sendMode = o.sendMode || sendMode; shopName = o.shopName || ''; }
+    if (v){ applySnapshot(JSON.parse(v)); }
   } catch(e){ /* nothing saved yet */ }
   ensureNumbers();
   $('cur').value = currency;
   $('cc').value = countryCode;
   $('sendMode').value = sendMode;
   $('shop').value = shopName;
+  await loadBackupMeta();
   render();
+  startAutoBackup();
 }
 
 function toast(msg){
@@ -292,7 +375,7 @@ function render(){
     <div class="debt ${d.dir === 'owe' ? 'owe' : ''} ${done ? 'done' : ''}">
       <div class="top">
         <div>
-          <div class="name">${esc(d.name)}<button class="wa-chip" data-a="wachat" data-id="${d.id}" aria-label="فتح واتساب ${esc(d.name)}">${WA_ICON}واتساب</button></div>
+          <div class="name">${esc(d.name)}<button class="wa-chip" data-a="wachat" data-id="${d.id}" aria-label="فتح واتساب ${esc(d.name)}">${WA_ICON}واتساب</button>${loChip(key(d.name), 'data-a="lo" data-id="' + d.id + '"')}</div>
           <div class="meta">${who} · ${esc(d.date)}${d.note ? ' · ' + esc(d.note) : ''}</div>
         </div>
         <div class="left"><b>${done ? 'اتسدد ✓' : fmt(l)}</b><small>من ${fmt(d.amount)}</small></div>
@@ -303,6 +386,8 @@ function render(){
         ${d.payments.length ? `<button data-a="hist" data-id="${d.id}">الدفعات (${d.payments.length})</button>` : ''}
         ${d.dir === 'owed' ? `<button data-a="invdoc" data-id="${d.id}">صورة / PDF</button><button data-a="inv" data-id="${d.id}">ابعت الفاتورة</button>` : ''}
         <button data-a="stmt" data-id="${d.id}">كشف حساب</button>
+        ${d.dir === 'owed' ? `<button data-a="thermal" data-id="${d.id}">طباعة</button>` : ''}
+        <button data-a="edit" data-id="${d.id}">تعديل</button>
         <button class="del" data-a="del" data-id="${d.id}">حذف</button>
       </div>
       ${openPay === d.id ? `
@@ -311,7 +396,7 @@ function render(){
           <button data-a="confirm" data-id="${d.id}">تأكيد</button>
         </div>` : ''}
       ${openHist === d.id ? `
-        <ul class="hist">${d.payments.map(x => `<li><span>${esc(x.date)}</span><span>${fmt(x.amount)}</span></li>`).join('')}</ul>` : ''}
+        <ul class="hist">${d.payments.map(x => `<li><span>${esc(x.date)}${x.pts ? ' · نقاط ولاء' : ''}</span><span>${fmt(x.amount)}</span></li>`).join('')}</ul>` : ''}
     </div>`;
   }).join('');
 
@@ -348,7 +433,7 @@ function renderCustomers(){
     <div class="debt ${g.bal < 0 ? 'owe' : ''} ${g.bal === 0 ? 'done' : ''}">
       <div class="top">
         <div>
-          <div class="name">${esc(g.name)}</div>
+          <div class="name">${esc(g.name)}${loChip(g.k, 'data-a="lok" data-k="' + esc(g.k) + '"')}</div>
           <div class="meta">${g.list.length} فاتورة/دين · ${g.open} مفتوح</div>
         </div>
         <div class="left"><b class="rt">${balText(g.bal)}</b></div>
@@ -356,6 +441,7 @@ function renderCustomers(){
       <div class="acts" style="margin-top:10px">
         <button class="pay" data-a="stmtk" data-k="${esc(g.k)}">كشف حساب</button>
         <button data-a="wak" data-k="${esc(g.k)}">واتساب</button>
+        ${loyalty.on ? `<button data-a="lok" data-k="${esc(g.k)}">الولاء</button>` : ''}
       </div>
     </div>`).join('');
 }
@@ -371,7 +457,7 @@ function statementData(k){
     rows.push({date:d.date, text: mine ? 'فاتورة #' + d.no : 'دين (استلفت منه)', note:d.note, debit:d.amount, credit:0, delta:(mine ? 1 : -1) * d.amount});
     if (mine) sums.lent += d.amount; else sums.borrowed += d.amount;
     d.payments.forEach(p => {
-      rows.push({date:p.date, text: mine ? 'دفعة مستلمة' : 'دفعة مسددة', note:'', debit:0, credit:p.amount, delta:(mine ? -1 : 1) * p.amount});
+      rows.push({date:p.date, text: p.pts ? 'خصم نقاط الولاء' : mine ? 'دفعة مستلمة' : 'دفعة مسددة', note:'', debit:0, credit:p.amount, delta:(mine ? -1 : 1) * p.amount});
       if (mine) sums.recvd += p.amount; else sums.paidOut += p.amount;
     });
   });
@@ -388,6 +474,7 @@ function statementText(s){
     lines.push(r.date + ' - ' + r.text + (r.note ? ' (' + r.note + ')' : '') + ': ' + fmt(amt));
   });
   lines.push('------------------', 'الرصيد الحالي: ' + balTextTo(s.bal));
+  { const lo = loyaltyLine(key(s.name)); if (lo) lines.push(lo); }
   return lines.join('\n');
 }
 
@@ -432,6 +519,7 @@ function statementInner(s){
     m.borrowed ? ['إجمالي اللي استلفته منه', fmt(m.borrowed)] : null,
     m.recvd ? ['اللي استلمته منه', fmt(m.recvd)] : null,
     m.paidOut ? ['اللي سددته له', fmt(m.paidOut)] : null,
+    loyaltyLine(key(s.name)) ? ['نقاط الولاء', loyaltyLine(key(s.name)).replace('رصيد نقاطك: ', '')] : null,
     ['الرصيد الحالي', balText(s.bal)]
   ].filter(Boolean);
   return `
@@ -580,7 +668,8 @@ function invoiceInner(d){
       <div><span>إجمالي الفاتورة</span><span>${fmt(d.amount)}</span></div>
       <div><span>المدفوع</span><span>${fmt(p)}</span></div>
       <div><span>المتبقي</span><span>${l ? fmt(l) : 'مسدد بالكامل ✓'}</span></div>
-    </div>`;
+    </div>
+    ${loyaltyLine(key(d.name)) ? `<div class="meta" style="margin-top:10px">${esc(loyaltyLine(key(d.name)))}</div>` : ''}`;
 }
 
 async function makeInvoice(d){
@@ -603,6 +692,7 @@ function openInvoice(id){
       <button class="main" data-s="inv-pdf">حفظ PDF</button>
       ${canShareFiles ? '<button data-s="inv-shareimg">مشاركة صورة</button><button data-s="inv-sharepdf">مشاركة PDF</button>' : ''}
       <button class="wa" data-s="inv-wa">إرسال على واتساب</button>
+      <button data-s="inv-th">طباعة حرارية</button>
       <button data-s="close">إغلاق</button>
     </div>
     <div class="st-msg" id="stMsg" role="status"></div>`;
@@ -623,6 +713,7 @@ async function shareFile(file){
 }
 async function invAction(a){
   if (a === 'inv-wa'){ sendInvoice(invId); return; }
+  if (a === 'inv-th'){ $('stDlg').close(); openThermal(invId); return; }
   setMsg('بجهز الملف...');
   let r = await invPrep;
   if (!r){ invPrep = makeInvoice(debts.find(x => x.id === invId)); r = await invPrep; }
@@ -657,6 +748,7 @@ function invoiceText(d){
   const lines = ['فاتورة جديدة', 'العميل: ' + d.name, 'المبلغ: ' + fmt(d.amount), 'التاريخ: ' + d.date];
   if (d.note) lines.push('ملاحظة: ' + d.note);
   lines.push('------------------', 'الرصيد الحالي: ' + balTextTo(balOf(list)));
+  { const lo = loyaltyLine(key(d.name)); if (lo) lines.push(lo); }
   return lines.join('\n');
 }
 function sendInvoice(id){
@@ -708,11 +800,15 @@ $('list').addEventListener('click', e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   if (b.dataset.a === 'stmtk'){ openStatement(b.dataset.k); return; }
   if (b.dataset.a === 'wak'){ openWA(b.dataset.k); return; }
+  if (b.dataset.a === 'lok'){ openLoyalty(b.dataset.k); return; }
   const d = debts.find(x => x.id === b.dataset.id); if (!d) return;
   const a = b.dataset.a;
   if (a === 'stmt'){ openStatement(key(d.name)); }
   else if (a === 'inv'){ sendInvoice(d.id); }
   else if (a === 'invdoc'){ openInvoice(d.id); }
+  else if (a === 'edit'){ openEdit(d.id); }
+  else if (a === 'thermal'){ openThermal(d.id); }
+  else if (a === 'lo'){ openLoyalty(key(d.name)); }
   else if (a === 'wachat'){ openChat(key(d.name)); }
   else if (a === 'pay'){ openPay = openPay === d.id ? null : d.id; render(); }
   else if (a === 'hist'){ openHist = openHist === d.id ? null : d.id; render(); }
@@ -720,12 +816,16 @@ $('list').addEventListener('click', e => {
     const v = parseFloat($('payAmt').value);
     if (!(v > 0)){ toast('اكتب مبلغ صحيح'); return; }
     const amt = Math.min(v, left(d));
+    const k0 = key(d.name), before = loyalty.on && d.dir === 'owed' ? loyaltyStats(k0) : null;
     d.payments.push({amount: amt, date: today()});
+    const after = before ? loyaltyStats(k0) : null;
     openPay = null; save(); render();
-    toast(left(d) === 0 ? 'الدين اتسدد بالكامل' : 'اتسجلت الدفعة');
+    let note = '';
+    if (before && after.earned > before.earned) note = ' · +' + (after.earned - before.earned) + ' نقطة' + (after.tier > before.tier ? ' · ترقّى لمستوى ' + TIERS[after.tier] : '');
+    toast((left(d) === 0 ? 'الدين اتسدد بالكامل' : 'اتسجلت الدفعة') + note);
   }
   else if (a === 'del'){
-    if (b.dataset.sure){ debts = debts.filter(x => x.id !== d.id); save(); render(); toast('اتحذف'); }
+    if (b.dataset.sure){ snapNow('قبل حذف ' + d.name); debts = debts.filter(x => x.id !== d.id); save(); render(); toast('اتحذف'); }
     else { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط تاني'; setTimeout(() => { if (b.isConnected){ delete b.dataset.sure; b.textContent = 'حذف'; } }, 2500); }
   }
 });
@@ -756,16 +856,713 @@ $('cc').addEventListener('input', e => { countryCode = e.target.value.replace(/\
 $('cur').addEventListener('input', e => { currency = e.target.value.trim() || 'ج.م'; save(); render(); });
 
 $('date').value = today();
-/* ---------- backup / restore ---------- */
-$('bkExport').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({debts, currency, countryCode}, null, 1)], {type:'application/json'});
+/* ---------- automatic backups ---------- */
+let bk = {mode:'daily', last:0, hash:''};
+const BK_KEY = 'debts-backup-meta', SNAP_KEEP = 15;
+const dataStr = () => JSON.stringify(snapshot());
+const hashStr = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return x; };
+const fmtTs = ts => new Date(ts).toLocaleString('en-GB', {dateStyle:'short', timeStyle:'short'});
+const backupName = () => 'debts-backup-' + today() + '.json';
+async function loadBackupMeta(){ try { const v = await storeGet(BK_KEY); if (v) bk = {...bk, ...JSON.parse(v)}; } catch(e){} }
+const saveBackupMeta = () => storeSet(JSON.stringify(bk), BK_KEY);
+function refreshInputs(){ $('cur').value = currency; $('cc').value = countryCode; $('sendMode').value = sendMode; $('shop').value = shopName; }
+
+/* rolling copies kept inside the app (IndexedDB) */
+function idb(){
+  return new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('noidb'));
+    const r = indexedDB.open('debts-backups', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('snaps', {keyPath:'ts'});
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+const idbReq = rq => new Promise((res, rej) => { rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); });
+async function snapList(){
+  try { const db = await idb(); const all = await idbReq(db.transaction('snaps').objectStore('snaps').getAll()); db.close(); return all.sort((a, b) => b.ts - a.ts); }
+  catch(e){ return []; }
+}
+async function snapNow(reason, force = true){
+  try {
+    if (!debts.length) return;
+    const data = dataStr(), n = debts.length;       // captured before any change that follows
+    const list = await snapList();
+    if (list[0] && list[0].data === data) return;
+    if (!force && list[0] && Date.now() - list[0].ts < 3600000) return;
+    const db = await idb();
+    const tx = db.transaction('snaps', 'readwrite'), st = tx.objectStore('snaps');
+    st.put({ts: Date.now(), reason, data, n});
+    list.slice(SNAP_KEEP - 1).forEach(x => st.delete(x.ts));
+    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    db.close();
+  } catch(e){}
+}
+let snapTimer = null;
+const scheduleSnap = () => { clearTimeout(snapTimer); snapTimer = setTimeout(() => snapNow('تلقائي', false), 4000); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') snapNow('تلقائي', false); });
+
+/* backup file saved to the phone's Downloads */
+function markBackedUp(){ bk.last = Date.now(); bk.hash = hashStr(dataStr()); saveBackupMeta(); }
+function downloadBackup(auto){
+  const blob = new Blob([JSON.stringify(snapshot(), null, 1)], {type:'application/json'});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'debts-backup-' + today() + '.json';
+  a.href = URL.createObjectURL(blob); a.download = backupName();
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast('اتحفظت النسخة الاحتياطية');
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  markBackedUp();
+  toast(auto ? 'اتحفظت نسخة احتياطية تلقائية في التنزيلات' : 'اتحفظت النسخة الاحتياطية');
+  if ($('bkDlg').open) openBackup();
+}
+async function shareBackup(){
+  const file = new File([JSON.stringify(snapshot(), null, 1)], backupName(), {type:'application/json'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file], title:file.name}); markBackedUp(); if ($('bkDlg').open) openBackup(); } catch(e){}
+  } else downloadBackup(false);
+}
+function backupDue(){
+  if (bk.mode === 'off' || !debts.length) return false;
+  const gap = bk.mode === 'weekly' ? 7 * 864e5 : 864e5;
+  return Date.now() - bk.last >= gap && hashStr(dataStr()) !== bk.hash;
+}
+function startAutoBackup(){
+  snapNow('عند فتح التطبيق', false);
+  if (!backupDue()) return;
+  // browsers only allow a download right after a tap, so it runs on the first tap
+  document.addEventListener('click', () => { if (backupDue()) downloadBackup(true); }, {once:true, capture:true});
+}
+
+async function openBackup(){
+  const list = await snapList();
+  $('bkBody').innerHTML = `
+    <h2>النسخ الاحتياطي</h2>
+    <div class="fld"><label for="bkMode">نسخة ملف تلقائية في التنزيلات</label>
+      <select id="bkMode" class="search" style="margin-bottom:0">
+        <option value="daily">كل يوم (لو فيه تغيير)</option>
+        <option value="weekly">كل أسبوع (لو فيه تغيير)</option>
+        <option value="off">إيقاف</option>
+      </select></div>
+    <div class="ehint">آخر نسخة ملف: ${bk.last ? fmtTs(bk.last) : 'لسه ماتعملتش'}. بتتحمّل أول ما تدوس على أي حاجة في التطبيق لما يحين ميعادها. ملف النسخة هو اللي بيحميك لو التليفون اتغيّر أو اتمسحت بيانات الموقع.</div>
+    <div class="st-acts"><button class="main" data-b="now">نزّل نسخة دلوقتي</button><button data-b="share">شارك نسخة</button></div>
+    <div class="lo-sec">
+      <h3>نسخ داخل التطبيق (آخر ${SNAP_KEEP})</h3>
+      <div class="ehint">بتتاخد لوحدها لو فيه تغيير (مرة كل ساعة على الأكتر)، وقبل أي حذف أو استرجاع. بتحميك من الغلط، لكن بتتمسح لو مسحت بيانات الموقع.</div>
+      ${list.length ? '<ul class="lo-hist">' + list.map(x => `<li><span>${fmtTs(x.ts)} · ${esc(x.reason)} · ${x.n} فاتورة/دين</span><button class="mini" data-b="restore" data-ts="${x.ts}">استرجاع</button></li>`).join('') + '</ul>' : '<div class="meta">لسه مفيش نسخ.</div>'}
+    </div>
+    <div class="st-acts"><button data-b="close">إغلاق</button></div>
+    <div class="st-msg" id="bkMsg" role="status"></div>`;
+  $('bkMode').value = bk.mode;
+  if (!$('bkDlg').open) $('bkDlg').showModal();
+}
+async function restoreSnap(ts){
+  const s = (await snapList()).find(x => x.ts === ts); if (!s) return;
+  if (!confirm('هترجّع البيانات لنسخة ' + fmtTs(ts) + '. البيانات الحالية هتتحفظ الأول في نسخة. متأكد؟')) return;
+  await snapNow('قبل الاسترجاع من نسخة داخلية');
+  applySnapshot(JSON.parse(s.data)); ensureNumbers();
+  refreshInputs(); await save(); render();
+  await openBackup();
+  $('bkMsg').textContent = 'اتسترجعت النسخة';
+}
+$('bkBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-b]'); if (!b) return;
+  const a = b.dataset.b;
+  if (a === 'close') $('bkDlg').close();
+  else if (a === 'now') downloadBackup(false);
+  else if (a === 'share') shareBackup();
+  else if (a === 'restore') restoreSnap(Number(b.dataset.ts));
 });
+$('bkBody').addEventListener('change', e => {
+  if (e.target.id === 'bkMode'){ bk.mode = e.target.value; saveBackupMeta(); toast('اتحفظ'); }
+});
+$('bkDlg').addEventListener('click', e => { if (e.target === $('bkDlg')) $('bkDlg').close(); });
+$('bkAuto').addEventListener('click', openBackup);
+
+/* ---------- loyalty program ---------- */
+const TIERS = ['برونزي', 'فضي', 'ذهبي'];
+let loKey = null, loFlash = '';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const numOr = (v, dflt) => { const n = parseFloat(v); return isFinite(n) ? n : dflt; };
+const snapshot = () => ({debts, currency, countryCode, sendMode, shopName, paperW, loyalty});
+function applySnapshot(o){
+  debts = o.debts || [];
+  currency = o.currency || currency; countryCode = o.countryCode || countryCode;
+  sendMode = o.sendMode || sendMode; shopName = o.shopName || ''; paperW = o.paperW || paperW;
+  if (o.loyalty) loyalty = {...loyalty, ...o.loyalty, ledger: Array.isArray(o.loyalty.ledger) ? o.loyalty.ledger : []};
+}
+
+/* points are derived from the customer's invoices/payments, so edits and deletions stay consistent */
+function loyaltyStats(k){
+  const L = loyalty;
+  let basis = 0, used = 0;
+  debts.forEach(d => {
+    if (d.dir !== 'owed' || key(d.name) !== k) return;
+    if (L.basis === 'invoiced') basis += d.amount;
+    d.payments.forEach(p => { if (p.pts) used += p.pts; else if (L.basis !== 'invoiced') basis += p.amount; });
+  });
+  const earned = L.earnPer > 0 ? Math.floor(basis / L.earnPer + 1e-9) : 0;
+  const led = L.ledger.filter(e => e.k === k);
+  const adj = led.reduce((s, e) => s + e.pts, 0);
+  const bonus = led.reduce((s, e) => s + (e.pts > 0 ? e.pts : 0), 0);
+  const balance = earned + adj - used;
+  const lifetime = earned + bonus;
+  const tier = lifetime >= L.gold ? 2 : lifetime >= L.silver ? 1 : 0;
+  return {earned, used, adj, bonus, balance, lifetime, tier, basis};
+}
+function loyaltyLine(k){
+  if (!loyalty.on) return '';
+  const s = loyaltyStats(k);
+  if (s.lifetime <= 0 && s.balance <= 0) return '';
+  const b = Math.max(0, s.balance);
+  return 'رصيد نقاطك: ' + fmtN(b) + ' نقطة (' + fmt(b * loyalty.ptValue) + ') · مستوى ' + TIERS[s.tier];
+}
+function loChip(k, attr){
+  if (!loyalty.on) return '';
+  const s = loyaltyStats(k);
+  if (s.lifetime <= 0 && s.balance <= 0) return '';
+  return `<button class="tier t${s.tier}" ${attr} aria-label="برنامج الولاء">${fmtN(Math.max(0, s.balance))} نقطة</button>`;
+}
+
+function openLoyalty(k){
+  const list = debts.filter(d => key(d.name) === k);
+  if (!list.length) return;
+  loKey = k;
+  const L = loyalty, s = loyaltyStats(k), name = list[0].name;
+  const bal = Math.max(0, s.balance);
+  const nextAt = s.tier === 0 ? L.silver : s.tier === 1 ? L.gold : null;
+  const pct = nextAt ? Math.min(100, s.lifetime / nextAt * 100) : 100;
+  const hist = [];
+  list.forEach(d => d.payments.forEach(p => { if (p.pts) hist.push({date:p.date, text:'خصم على فاتورة #' + d.no, pts:-p.pts}); }));
+  L.ledger.filter(e => e.k === k).forEach(e => hist.push({date:e.date, text:e.note || (e.pts > 0 ? 'نقاط إضافية' : 'صرف نقاط'), pts:e.pts}));
+  hist.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  $('loBody').innerHTML = `
+    <h2>الولاء: ${esc(name)}</h2>
+    <div class="lo-top"><span class="tier t${s.tier}">${TIERS[s.tier]}</span><div class="lo-pts">${fmtN(bal)} <small style="font-size:15px;font-weight:600">نقطة</small></div></div>
+    <div class="meta">قيمتها ${fmt(bal * L.ptValue)}</div>
+    <div class="lo-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <div class="meta">${nextAt ? 'فاضل ' + fmtN(Math.max(0, nextAt - s.lifetime)) + ' نقطة لمستوى ' + TIERS[s.tier + 1] : 'وصل لأعلى مستوى'}</div>
+    <div class="ehint" style="margin-top:8px">مكتسب من المعاملات: ${fmtN(s.earned)} · مستخدم: ${fmtN(s.used)}${s.adj ? ' · تعديلات يدوية: ' + (s.adj > 0 ? '+' : '') + fmtN(s.adj) : ''}<br>كل ${fmtN(L.earnPer)} ${esc(currency)} ${L.basis === 'invoiced' ? 'من الفواتير' : 'مدفوعة'} = نقطة، وكل نقطة = ${fmtN(L.ptValue)} ${esc(currency)}</div>
+    <div class="lo-sec">
+      <h3>استبدال نقاط</h3>
+      <div class="fld"><label for="loPts">عدد النقاط</label><input type="number" id="loPts" inputmode="numeric" min="1" step="1" value="${bal > 0 ? Math.floor(bal) : ''}"></div>
+      <div class="meta" id="loVal"></div>
+      <div class="st-acts"><button class="main" data-lo="apply">خصم من فواتيره</button><button data-lo="gift">صرف هدية / نقدي</button></div>
+    </div>
+    <div class="lo-sec">
+      <h3>تعديل يدوي</h3>
+      <div class="row"><div class="fld"><label for="loAdj">نقاط (+ أو −)</label><input type="number" id="loAdj" inputmode="numeric" step="1"></div>
+      <div class="fld"><label for="loNote">ملاحظة</label><input type="text" id="loNote" autocomplete="off"></div></div>
+      <div class="st-acts"><button data-lo="adj">تنفيذ التعديل</button></div>
+    </div>
+    ${hist.length ? '<div class="lo-sec"><h3>السجل</h3><ul class="lo-hist">' + hist.map(x => `<li><span>${esc(x.date)} · ${esc(x.text)}</span><span class="${x.pts > 0 ? 'pos' : 'neg'}">${x.pts > 0 ? '+' : '−'}${fmtN(Math.abs(x.pts))}</span></li>`).join('') + '</ul></div>' : ''}
+    <div class="st-acts"><button data-lo="close">إغلاق</button></div>
+    <div class="st-msg" id="loMsg" role="status">${esc(loFlash)}</div>`;
+  loFlash = '';
+  loUpdateVal();
+  if (!$('loDlg').open) $('loDlg').showModal();
+}
+const loMsg = m => { const el = $('loMsg'); if (el) el.textContent = m; };
+function loUpdateVal(){
+  const el = $('loVal'); if (!el) return;
+  const p = Math.floor(numOr($('loPts').value, 0));
+  el.textContent = p > 0 ? 'القيمة: ' + fmt(p * loyalty.ptValue) : '';
+}
+function loPoints(){ return Math.floor(numOr($('loPts').value, 0)); }
+
+function loApply(){
+  const k = loKey, s = loyaltyStats(k), L = loyalty, pts = loPoints();
+  if (!(pts > 0)) return loMsg('اكتب عدد النقاط');
+  if (pts > s.balance) return loMsg('الرصيد مش كفاية (' + fmtN(Math.max(0, s.balance)) + ' نقطة)');
+  if (!(L.ptValue > 0)) return loMsg('قيمة النقطة صفر. عدّلها من إعدادات الولاء');
+  const open = debts.filter(d => key(d.name) === k && d.dir === 'owed' && left(d) > 0)
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.no - b.no);
+  if (!open.length) return loMsg('مفيش فواتير مفتوحة تتخصم منها. استخدم "صرف هدية / نقدي".');
+  let remaining = pts, usedPts = 0, applied = 0;
+  const touched = [];
+  for (const d of open){
+    if (remaining <= 0) break;
+    const take = Math.min(remaining, Math.floor(left(d) / L.ptValue + 1e-9));
+    if (take <= 0) continue;
+    const amount = +(take * L.ptValue).toFixed(2);
+    d.payments.push({amount, date: today(), pts: take});
+    remaining -= take; usedPts += take; applied += amount; touched.push('#' + d.no);
+  }
+  if (!usedPts) return loMsg('المتبقي على الفواتير أقل من قيمة نقطة واحدة');
+  save(); render();
+  loFlash = 'اتخصم ' + fmt(applied) + ' من فاتورة ' + touched.join('، ') + ' (' + fmtN(usedPts) + ' نقطة)' + (remaining > 0 ? ' · ' + fmtN(remaining) + ' نقطة ماتستخدمتش' : '');
+  openLoyalty(k);
+}
+function loGift(){
+  const k = loKey, s = loyaltyStats(k), pts = loPoints();
+  if (!(pts > 0)) return loMsg('اكتب عدد النقاط');
+  if (pts > s.balance) return loMsg('الرصيد مش كفاية (' + fmtN(Math.max(0, s.balance)) + ' نقطة)');
+  loyalty.ledger.push({id: uid(), k, date: today(), pts: -pts, note: ($('loNote') && $('loNote').value.trim()) || 'صرف نقاط (هدية / نقدي)'});
+  save(); render();
+  loFlash = 'اتصرف ' + fmtN(pts) + ' نقطة';
+  openLoyalty(k);
+}
+function loAdjust(){
+  const k = loKey, s = loyaltyStats(k), pts = Math.trunc(numOr($('loAdj').value, 0));
+  if (!pts) return loMsg('اكتب عدد النقاط (+ أو −)');
+  if (pts < 0 && -pts > s.balance) return loMsg('الرصيد مش كفاية للخصم');
+  loyalty.ledger.push({id: uid(), k, date: today(), pts, note: $('loNote').value.trim() || (pts > 0 ? 'نقاط إضافية' : 'خصم يدوي')});
+  save(); render();
+  loFlash = 'اتسجل التعديل: ' + (pts > 0 ? '+' : '−') + fmtN(Math.abs(pts)) + ' نقطة';
+  openLoyalty(k);
+}
+$('loBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lo]'); if (!b) return;
+  const a = b.dataset.lo;
+  if (a === 'close') $('loDlg').close();
+  else if (a === 'apply') loApply();
+  else if (a === 'gift') loGift();
+  else if (a === 'adj') loAdjust();
+});
+$('loBody').addEventListener('input', e => { if (e.target.id === 'loPts') loUpdateVal(); });
+$('loDlg').addEventListener('click', e => { if (e.target === $('loDlg')) $('loDlg').close(); });
+
+function openLoSettings(){
+  const L = loyalty;
+  $('lsBody').innerHTML = `
+    <h2>إعدادات برنامج الولاء</h2>
+    <div class="fld"><label><input type="checkbox" id="lsOn" ${L.on ? 'checked' : ''}> تشغيل برنامج الولاء</label></div>
+    <div class="row">
+      <div class="fld"><label for="lsEarn">كل كام ${esc(currency)} = نقطة</label><input type="number" id="lsEarn" value="${L.earnPer}" min="0" step="any" inputmode="decimal"></div>
+      <div class="fld"><label for="lsVal">قيمة النقطة (${esc(currency)})</label><input type="number" id="lsVal" value="${L.ptValue}" min="0" step="any" inputmode="decimal"></div>
+    </div>
+    <div class="fld"><label for="lsBasis">النقاط بتتحسب على</label>
+      <select id="lsBasis" class="search" style="margin-bottom:0">
+        <option value="paid">المبالغ المدفوعة بس</option>
+        <option value="invoiced">إجمالي الفواتير</option>
+      </select></div>
+    <div class="row">
+      <div class="fld"><label for="lsSilver">نقاط المستوى الفضي</label><input type="number" id="lsSilver" value="${L.silver}" min="1" step="1" inputmode="numeric"></div>
+      <div class="fld"><label for="lsGold">نقاط المستوى الذهبي</label><input type="number" id="lsGold" value="${L.gold}" min="1" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="ehint">المستوى بيتحدد من إجمالي النقاط المكتسبة، مش من الرصيد الحالي. تغيير الإعدادات بيتطبق على كل العملاء، وبيأثر على حساب النقاط من المعاملات القديمة.</div>
+    <div class="st-acts"><button class="main" data-ls="save">حفظ</button><button data-ls="close">إلغاء</button></div>
+    <div class="st-msg" id="lsMsg" role="status"></div>`;
+  $('lsBasis').value = L.basis;
+  $('lsDlg').showModal();
+}
+$('lsBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ls]'); if (!b) return;
+  if (b.dataset.ls === 'close'){ $('lsDlg').close(); return; }
+  const earn = numOr($('lsEarn').value, 0), val = numOr($('lsVal').value, -1);
+  const silver = Math.floor(numOr($('lsSilver').value, 0)), gold = Math.floor(numOr($('lsGold').value, 0));
+  const msg = m => { $('lsMsg').textContent = m; };
+  if (!(earn > 0)) return msg('اكتب مبلغ أكبر من صفر لكل نقطة');
+  if (!(val >= 0)) return msg('قيمة النقطة مش صحيحة');
+  if (!(silver > 0) || !(gold > silver)) return msg('نقاط الذهبي لازم تكون أكبر من الفضي، وكلاهما أكبر من صفر');
+  loyalty = {...loyalty, on: $('lsOn').checked, earnPer: earn, ptValue: val, basis: $('lsBasis').value, silver, gold};
+  save(); render(); $('lsDlg').close(); toast('اتحفظت إعدادات الولاء');
+});
+$('lsDlg').addEventListener('click', e => { if (e.target === $('lsDlg')) $('lsDlg').close(); });
+$('loSet').addEventListener('click', openLoSettings);
+
+/* ---------- thermal receipt printing (ESC/POS) ---------- */
+/* The receipt is drawn as a bitmap, so Arabic prints correctly on any ESC/POS printer */
+let thId = null, thCanvas = null, btDevice = null, btChar = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const thW = () => paperW === '80' ? 576 : 384;
+const BLE_SERVICES = [
+  '000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455', '0000ffe0-0000-1000-8000-00805f9b34fb',
+  '0000ff00-0000-1000-8000-00805f9b34fb', '0000ae30-0000-1000-8000-00805f9b34fb',
+  '0000fee7-0000-1000-8000-00805f9b34fb'
+];
+
+function wrapLines(ctx, str, maxW){
+  const words = String(str).split(/\s+/).filter(Boolean), lines = [];
+  let cur = '';
+  for (const w of words){
+    const t = cur ? cur + ' ' + w : w;
+    if (!cur || ctx.measureText(t).width <= maxW) cur = t; else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
+
+function receiptCanvas(d, W){
+  const k = W >= 576 ? 1.25 : 1, pad = 12;
+  const FF = '"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",system-ui,sans-serif';
+  const tmp = document.createElement('canvas');
+  tmp.width = W; tmp.height = 6000;
+  const ctx = tmp.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, 6000);
+  ctx.fillStyle = '#000'; ctx.direction = 'rtl'; ctx.textBaseline = 'top';
+  let y = 8;
+  const font = (size, bold) => { const s = Math.round(size * k); ctx.font = (bold ? 'bold ' : '') + s + 'px ' + FF; return s; };
+  const lh = s => Math.round(s * 1.4);
+  function text(str, size, bold, align){
+    const s = font(size, bold);
+    ctx.textAlign = align;
+    const x = align === 'center' ? W / 2 : align === 'right' ? W - pad : pad;
+    for (const ln of wrapLines(ctx, str, W - 2 * pad)){ ctx.fillText(ln, x, y); y += lh(s); }
+  }
+  function row(label, value, size, bold){
+    const s = font(size, bold);
+    if (ctx.measureText(label).width + ctx.measureText(value).width + 16 > W - 2 * pad){
+      text(label, size, bold, 'right'); text(value, size, bold, 'left'); return;
+    }
+    ctx.textAlign = 'right'; ctx.fillText(label, W - pad, y);
+    ctx.textAlign = 'left'; ctx.fillText(value, pad, y);
+    y += lh(s);
+  }
+  function sep(){
+    y += 4; ctx.save(); ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke(); ctx.restore(); y += 10;
+  }
+
+  const p = paid(d), l = left(d), phone = d.phone || phoneOf(key(d.name));
+  if (shopName) text(shopName, 30, true, 'center');
+  text('فاتورة #' + d.no, 28, true, 'center');
+  text('التاريخ: ' + d.date, 22, false, 'center');
+  sep();
+  text('العميل: ' + d.name, 24, true, 'right');
+  if (phone) row('تليفون', phone, 22, false);
+  sep();
+  row('البيان', 'المبلغ', 22, true);
+  { // item line: description on the right, amount on the left
+    const s = font(24, false);
+    ctx.textAlign = 'left'; const amt = fmt(d.amount); ctx.fillText(amt, pad, y);
+    const room = W - 2 * pad - ctx.measureText(amt).width - 12;
+    ctx.textAlign = 'right';
+    for (const ln of wrapLines(ctx, d.note || 'فاتورة', room)){ ctx.fillText(ln, W - pad, y); y += lh(s); }
+  }
+  if (d.payments.length){
+    sep(); text('الدفعات', 22, true, 'right');
+    d.payments.forEach(x => row(x.date, fmt(x.amount), 22, false));
+  }
+  sep();
+  row('إجمالي الفاتورة', fmt(d.amount), 24, false);
+  row('المدفوع', fmt(p), 24, false);
+  row('المتبقي', l ? fmt(l) : 'مسدد بالكامل', 30, true);
+  { const lo = loyaltyLine(key(d.name)); if (lo){ sep(); text(lo, 22, false, 'center'); y -= 6; } }
+  sep();
+  text('شكراً لتعاملكم', 22, false, 'center');
+
+  const H = Math.ceil(y + 28);
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const octx = out.getContext('2d');
+  octx.fillStyle = '#fff'; octx.fillRect(0, 0, W, H);
+  octx.drawImage(tmp, 0, 0);
+  return out;
+}
+
+/* canvas -> ESC/POS bytes: init, raster bitmap in strips (GS v 0), feed, optional cut */
+function escposRaster(canvas, opts){
+  const w = canvas.width, h = canvas.height, bpr = w / 8, STRIP = 128;
+  const px = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+  const out = [0x1B, 0x40];
+  for (let y0 = 0; y0 < h; y0 += STRIP){
+    const rows = Math.min(STRIP, h - y0);
+    out.push(0x1D, 0x76, 0x30, 0x00, bpr & 255, bpr >> 8, rows & 255, rows >> 8);
+    for (let y = y0; y < y0 + rows; y++){
+      for (let xb = 0; xb < bpr; xb++){
+        let byte = 0;
+        for (let bit = 0; bit < 8; bit++){
+          const i = (y * w + xb * 8 + bit) * 4;
+          if (0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2] < 160) byte |= 0x80 >> bit;
+        }
+        out.push(byte);
+      }
+    }
+  }
+  out.push(0x1B, 0x64, 0x04);
+  if (opts && opts.cut) out.push(0x1D, 0x56, 0x42, 0x00);
+  return Uint8Array.from(out);
+}
+const thBytes = () => escposRaster(thCanvas, {cut: paperW === '80'});
+const thMsg = m => { const el = $('thMsg'); if (el) el.textContent = m; };
+
+function thRender(){
+  const d = debts.find(x => x.id === thId); if (!d) return;
+  thCanvas = receiptCanvas(d, thW());
+  $('thImg').src = thCanvas.toDataURL('image/png');
+}
+
+function openThermal(id){
+  const d = debts.find(x => x.id === id); if (!d) return;
+  thId = id;
+  $('thBody').innerHTML = `
+    <h2>طباعة حرارية</h2>
+    <div class="fld"><label for="paperSel">مقاس الورق</label>
+      <select id="paperSel" class="search" style="margin-bottom:0">
+        <option value="58" ${paperW === '58' ? 'selected' : ''}>58 مم (الطابعات الصغيرة)</option>
+        <option value="80" ${paperW === '80' ? 'selected' : ''}>80 مم</option>
+      </select></div>
+    <div class="thprev"><img id="thImg" alt="معاينة الفاتورة"></div>
+    <div class="st-acts">
+      <button class="main" data-t="rawbt">طباعة عبر RawBT</button>
+      ${navigator.bluetooth ? '<button data-t="ble">بلوتوث مباشر</button>' : ''}
+      <button data-t="sys">طباعة من المتصفح</button>
+      <button data-t="close">إغلاق</button>
+    </div>
+    <div class="st-msg" id="thMsg" role="status"></div>
+    <div class="ehint">RawBT: تطبيق مجاني من متجر Play بيشغّل طابعات البلوتوث العادية وUSB (الأضمن). بلوتوث مباشر: لطابعات BLE بس. من المتصفح: لو الطابعة معرّفة كطابعة في التليفون.</div>`;
+  thRender();
+  if (!$('thDlg').open) $('thDlg').showModal();
+}
+
+function printRawBT(){
+  const data = thBytes();
+  let bin = '';
+  for (let i = 0; i < data.length; i += 0x8000) bin += String.fromCharCode.apply(null, data.subarray(i, i + 0x8000));
+  const a = document.createElement('a');
+  a.href = 'intent:base64,' + btoa(bin) + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
+  document.body.appendChild(a); a.click(); a.remove();
+  thMsg('لو RawBT مفتحش، نزّله من متجر Play وظبط الطابعة جواه الأول.');
+}
+
+async function printBle(){
+  if (!navigator.bluetooth){ thMsg('المتصفح ده مش بيدعم البلوتوث المباشر. استخدم Chrome على أندرويد أو RawBT.'); return; }
+  try {
+    if (!btChar || !btDevice || !btDevice.gatt.connected){
+      thMsg('اختار الطابعة من القايمة...');
+      btDevice = await navigator.bluetooth.requestDevice({acceptAllDevices:true, optionalServices:BLE_SERVICES});
+      const server = await btDevice.gatt.connect();
+      btChar = null;
+      for (const svc of await server.getPrimaryServices()){
+        for (const ch of await svc.getCharacteristics()){
+          if (ch.properties.writeWithoutResponse || ch.properties.write){ btChar = ch; break; }
+        }
+        if (btChar) break;
+      }
+      if (!btChar) throw new Error('nochar');
+    }
+    thMsg('بطبع...');
+    const data = thBytes();
+    const noResp = btChar.properties.writeWithoutResponse && btChar.writeValueWithoutResponse;
+    for (let i = 0; i < data.length; i += 100){
+      const c = data.slice(i, i + 100);
+      if (noResp) await btChar.writeValueWithoutResponse(c); else await btChar.writeValue(c);
+      await sleep(12);
+    }
+    thMsg('اتبعتت للطابعة ✓');
+  } catch(err){
+    btChar = null;
+    if (err && err.name === 'NotFoundError') thMsg('');
+    else if (err && err.message === 'nochar') thMsg('الطابعة دي مش بتدعم الإرسال المباشر. جرّب RawBT.');
+    else thMsg('معرفتش أتصل بالطابعة. اتأكد إنها شغالة وقريبة، أو جرّب RawBT.');
+  }
+}
+
+async function printSystem(){
+  const mm = paperW === '80' ? 80 : 58;
+  let el = $('printOnly');
+  if (!el){ el = document.createElement('div'); el.id = 'printOnly'; document.body.appendChild(el); }
+  el.innerHTML = '';
+  const img = new Image();
+  img.src = thCanvas.toDataURL('image/png');
+  el.appendChild(img);
+  try { await img.decode(); } catch(e){}
+  const st = document.createElement('style');
+  st.id = 'pageStyle'; st.textContent = '@page{size:' + mm + 'mm auto;margin:0}';
+  document.head.appendChild(st);
+  document.body.classList.add('tp');
+  const done = () => { document.body.classList.remove('tp'); st.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
+
+$('thBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  const a = b.dataset.t;
+  if (a === 'close') $('thDlg').close();
+  else if (a === 'rawbt') printRawBT();
+  else if (a === 'ble') printBle();
+  else if (a === 'sys') printSystem();
+});
+$('thBody').addEventListener('change', e => {
+  if (e.target.id === 'paperSel'){ paperW = e.target.value; save(); thRender(); }
+});
+$('thDlg').addEventListener('click', e => { if (e.target === $('thDlg')) $('thDlg').close(); });
+
+/* ---------- edit an invoice / debt ---------- */
+let editId = null, editPhone = '';
+function openEdit(id){
+  const d = debts.find(x => x.id === id); if (!d) return;
+  editId = id;
+  editPhone = phoneOf(key(d.name));
+  $('editBody').innerHTML = `
+    <h2>تعديل ${d.dir === 'owed' ? 'فاتورة #' + d.no : 'دين'}</h2>
+    <div class="fld"><div class="seg">
+      <label><input type="radio" name="edir" value="owed" ${d.dir === 'owed' ? 'checked' : ''}><span>فاتورة</span></label>
+      <label><input type="radio" name="edir" value="owe" ${d.dir === 'owe' ? 'checked' : ''}><span>أنا استلفت</span></label>
+    </div></div>
+    <div class="fld"><label for="eName">الاسم</label><input type="text" id="eName" value="${esc(d.name)}" autocomplete="off"></div>
+    <div class="row">
+      <div class="fld"><label for="eAmount">المبلغ</label><input type="number" id="eAmount" value="${d.amount}" inputmode="decimal" min="0" step="any"></div>
+      <div class="fld"><label for="eDate">التاريخ</label><input type="date" id="eDate" value="${esc(d.date)}"></div>
+    </div>
+    <div class="fld"><label for="eNote">ملاحظة</label><input type="text" id="eNote" value="${esc(d.note || '')}" autocomplete="off"></div>
+    <div class="fld"><label for="ePhone">رقم واتساب العميل</label><input type="text" id="ePhone" value="${esc(editPhone)}" inputmode="tel" dir="ltr" style="text-align:right" autocomplete="off"></div>
+    ${d.payments.length ? `<div class="ehint">الدفعات (احذف أو عدّل، والتغيير مش بيتحفظ غير لما تضغط حفظ)</div>
+      ${d.payments.map(p => `<div class="prow" data-pts="${p.pts || 0}">
+        <input type="number" class="pAmt" value="${p.amount}" ${p.pts ? 'readonly title="خصم نقاط ولاء"' : ''} inputmode="decimal" min="0" step="any" aria-label="مبلغ الدفعة">
+        <input type="date" class="pDate" value="${esc(p.date)}" aria-label="تاريخ الدفعة">
+        <button data-e="pdel">حذف</button></div>`).join('')}` : ''}
+    <div class="st-acts">
+      <button class="main" data-e="save">حفظ التعديل</button>
+      <button data-e="cancel">إلغاء</button>
+    </div>
+    <div class="st-msg" id="editMsg" role="status"></div>`;
+  $('editDlg').showModal();
+}
+function saveEdit(){
+  const d = debts.find(x => x.id === editId); if (!d) return;
+  const msg = m => { $('editMsg').textContent = m; };
+  const name = $('eName').value.trim();
+  const amount = parseFloat($('eAmount').value);
+  if (!name){ msg('اكتب الاسم'); return; }
+  if (!(amount > 0)){ msg('اكتب مبلغ أكبر من صفر'); return; }
+  const pays = [];
+  for (const r of document.querySelectorAll('#editBody .prow')){
+    const a = parseFloat(r.querySelector('.pAmt').value);
+    if (!(a > 0)){ msg('مبلغ إحدى الدفعات مش صحيح'); return; }
+    const pp = {amount:a, date:r.querySelector('.pDate').value || today()};
+    const pts = parseFloat(r.dataset.pts) || 0; if (pts) pp.pts = pts;
+    pays.push(pp);
+  }
+  const total = +pays.reduce((s,p) => s + p.amount, 0).toFixed(2);
+  if (total > amount){ msg('المدفوع (' + fmtN(total) + ') أكبر من مبلغ الفاتورة'); return; }
+  d.name = name; d.amount = amount;
+  d.note = $('eNote').value.trim();
+  d.date = $('eDate').value || d.date;
+  d.dir = document.querySelector('input[name=edir]:checked').value;
+  d.payments = pays;
+  const ph = $('ePhone').value.trim();
+  if (ph !== editPhone) setPhone(key(name), ph);
+  else if (ph && !phoneOf(key(name))) d.phone = ph;
+  openHist = null;
+  save(); render();
+  $('editDlg').close();
+  toast('اتحفظ التعديل');
+}
+$('editBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-e]'); if (!b) return;
+  if (b.dataset.e === 'save') saveEdit();
+  else if (b.dataset.e === 'cancel') $('editDlg').close();
+  else if (b.dataset.e === 'pdel') b.closest('.prow').remove();
+});
+$('editDlg').addEventListener('click', e => { if (e.target === $('editDlg')) $('editDlg').close(); });
+
+/* ---------- calculator ---------- */
+let cExpr = '', cDone = false;
+const C_OPS = '+−×÷';
+
+/* safe evaluator (no eval). "200+10%" adds 10% of 200, like a shop calculator */
+function calcEval(expr){
+  const s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+  let i = 0;
+  const fail = () => { throw new Error('bad'); };
+  function num(){
+    const st = i;
+    while (i < s.length && /[0-9.]/.test(s[i])) i++;
+    if (st === i) fail();
+    let v = parseFloat(s.slice(st, i));
+    if (isNaN(v)) fail();
+    let pct = false;
+    while (s[i] === '%'){ v /= 100; pct = true; i++; }
+    return {v, pct};
+  }
+  function unary(){ if (s[i] === '-'){ i++; const x = unary(); return {v:-x.v, pct:x.pct}; } return num(); }
+  function term(){
+    let a = unary(), single = true;
+    while (s[i] === '*' || s[i] === '/'){
+      const op = s[i++], b = unary(); single = false;
+      if (op === '*') a = {v:a.v * b.v, pct:false};
+      else { if (b.v === 0) fail(); a = {v:a.v / b.v, pct:false}; }
+    }
+    return {v:a.v, pct: single && a.pct};
+  }
+  function sum(){
+    let a = term().v;
+    while (s[i] === '+' || s[i] === '-'){
+      const op = s[i++], t = term();
+      const b = t.pct ? a * t.v : t.v;
+      a = op === '+' ? a + b : a - b;
+    }
+    return a;
+  }
+  const v = sum();
+  if (i !== s.length || !isFinite(v)) fail();
+  return Number(v.toFixed(8));
+}
+function calcValue(){
+  let e = cExpr;
+  while (e && C_OPS.includes(e[e.length - 1])) e = e.slice(0, -1);
+  if (!e) return null;
+  try { return calcEval(e); } catch(err){ return null; }
+}
+const calcFmt = v => Number(v).toLocaleString('en-US', {maximumFractionDigits:8});
+
+function calcRender(){
+  $('cExpr').textContent = cExpr.replace(/([+−×÷])/g, ' $1 ');
+  const v = calcValue();
+  $('cRes').textContent = cExpr === '' ? '0' : v === null ? '—' : calcFmt(v);
+  $('cUseAmt').disabled = !(v > 0);
+  $('cUsePay').disabled = !(v > 0);
+}
+function calcPress(k){
+  const last = cExpr[cExpr.length - 1];
+  const curNum = cExpr.split(/[+−×÷]/).pop();
+  if (k === 'C'){ cExpr = ''; cDone = false; }
+  else if (k === 'B'){ cExpr = cExpr.slice(0, -1); cDone = false; }
+  else if (k === '='){
+    const v = calcValue();
+    if (v !== null){ cExpr = (v < 0 ? '−' : '') + String(Math.abs(v)); cDone = true; }
+  }
+  else if (/[0-9]/.test(k)){
+    if (cDone){ cExpr = ''; cDone = false; }
+    cExpr += k;
+  }
+  else if (k === '.'){
+    if (cDone){ cExpr = ''; cDone = false; }
+    if (curNum.includes('.')) return;
+    cExpr += (curNum === '' || curNum === '%') ? '0.' : '.';
+  }
+  else if (k === '%'){
+    if (last && /[0-9%]/.test(last)){ cExpr += '%'; cDone = false; }
+  }
+  else if (C_OPS.includes(k)){
+    cDone = false;
+    if (cExpr === ''){ if (k === '−') cExpr = '−'; }
+    else if (cExpr === '−'){ /* wait for a number */ }
+    else if (C_OPS.includes(last)) cExpr = cExpr.slice(0, -1) + k;
+    else cExpr += k;
+  }
+  calcRender();
+}
+function calcUse(targetId){
+  const v = calcValue();
+  const el = $(targetId);
+  if (!el || !(v > 0)) return;
+  el.value = Number(v.toFixed(2));
+  $('calcDlg').close();
+  el.scrollIntoView({block:'center'});
+  el.focus();
+}
+$('calcOpen').addEventListener('click', () => {
+  $('cUsePay').hidden = !$('payAmt');
+  calcRender();
+  if (!$('calcDlg').open) $('calcDlg').showModal();
+});
+$('calcDlg').querySelector('.ckeys').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]'); if (b) calcPress(b.dataset.k);
+});
+$('cUseAmt').addEventListener('click', () => calcUse('amount'));
+$('cUsePay').addEventListener('click', () => calcUse('payAmt'));
+$('cClose').addEventListener('click', () => $('calcDlg').close());
+$('calcDlg').addEventListener('click', e => { if (e.target === $('calcDlg')) $('calcDlg').close(); });
+document.addEventListener('keydown', e => {
+  if (!$('calcDlg').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const map = {'*':'×', 'x':'×', 'X':'×', '/':'÷', '-':'−', ',':'.', 'Enter':'=', 'Backspace':'B', 'Delete':'C', 'c':'C', 'C':'C'};
+  const k = map[e.key] || e.key;
+  if (/^[0-9.%=+−×÷BC]$/.test(k)){ e.preventDefault(); calcPress(k); }
+});
+
+/* ---------- backup / restore ---------- */
+$('bkExport').addEventListener('click', () => downloadBackup(false));
 $('bkImport').addEventListener('click', () => $('bkFile').click());
 $('bkFile').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
@@ -775,8 +1572,8 @@ $('bkFile').addEventListener('change', e => {
       const o = JSON.parse(r.result);
       if (!Array.isArray(o.debts)) throw new Error('bad');
       if (!confirm('البيانات الحالية هتتستبدل بالنسخة دي. متأكد؟')) return;
-      debts = o.debts; ensureNumbers(); currency = o.currency || currency; countryCode = o.countryCode || countryCode;
-      $('cur').value = currency; $('cc').value = countryCode;
+      snapNow('قبل استرجاع نسخة من ملف'); applySnapshot(o); ensureNumbers();
+      $('cur').value = currency; $('cc').value = countryCode; $('sendMode').value = sendMode; $('shop').value = shopName;
       save(); render(); toast('اتسترجعت النسخة');
     } catch(err){ toast('الملف ده مش نسخة احتياطية صحيحة'); }
   };
